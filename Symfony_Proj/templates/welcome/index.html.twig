@@ -1,0 +1,35 @@
+{% extends 'layout.html.twig' %} {# contient base.html.twig #}
+
+{% block title %}Bienvenue{% endblock %}
+
+{% block body %}
+    <h1>Bienvenue sur le site !</h1>
+
+
+    {% if is_granted('ROLE_SUPER_ADMIN') %}
+        <p>Vous êtes connecté en tant que : <strong>Super administrateur</strong></p>
+    {% elseif is_granted('ROLE_ADMIN') %}
+        <p>Vous êtes connecté en tant que : <strong>Administrateur</strong></p>
+    {% elseif is_granted('ROLE_USER') or is_granted('ROLE_CLIENT')%}
+        <p>Vous êtes connecté en tant que : <strong>Client</strong></p>
+    {% else %}
+        <p>Vous n'êtes pas connecté.</p>
+        <ul>
+            <li><a href="{{ path('app_login') }}">Connexion</a></li>
+            <li><a href="{{ path('app_register') }}">Créer un compte</a></li>
+        </ul>
+    {% endif %}
+
+    <nav>
+        {% if is_granted('ROLE_SUPER_ADMIN') or is_granted('ROLE_ADMIN') or is_granted('ROLE_USER') %}
+
+            <ul>
+                <li><a href="{{ path('app_menu') }}">Menu</a></li>
+                {#<li><a href="{{ path('panier') }}">Mon panier</a></li>#}
+                <li><a href="{{ path('app_logout') }}">Déconnexion</a></li>
+            </ul>
+
+        {% endif %}
+    </nav>
+
+{% endblock %}

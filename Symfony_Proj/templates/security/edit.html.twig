@@ -1,0 +1,15 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Créer un compte{% endblock %}
+
+{% block body %}
+
+    <h2>Modification profil</h2>
+
+    {{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button class="btn">Mettre à jour</button>
+    {{ form_end(form) }}
+    <br>
+    <a href="{{ path('app_welcome') }}">Accueil</a>
+{% endblock %}

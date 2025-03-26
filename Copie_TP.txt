@@ -1,0 +1,8 @@
+Copie tp : 
+git la branche tp6
+	-> download .zip	
+$ composer install
+$ mkdir database
+$ symfony console doctrine:database:create
+$ symfony console doctrine:migration:migrate
+$ symfony console doctrine:fixtures:load

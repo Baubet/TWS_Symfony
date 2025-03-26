@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block content %}
+    <header>
+        <img src="{{ asset('Ressources/Images/Test.png') }}" alt="Bandeau supérieur">
+    </header>
+
+    <nav>
+        <!-- Menu dynamique selon le rôle -->
+    </nav>
+
+    <main>
+        {% block body %}{% endblock %}
+    </main>
+
+    <footer>
+        <img src="{{ asset('images/footer.png') }}" alt="Bandeau inférieur">
+    </footer>
+{% endblock %}
