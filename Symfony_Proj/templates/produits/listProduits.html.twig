@@ -8,11 +8,11 @@
 
     {% for produit in produits %}
         <div style="margin-bottom: 1em;">
-            <strong>{{ produit.libelle }}</strong> —
-            {{ produit.prix }} € —
+            <p><strong>{{ produit.libelle }}</strong>
+            — {{ produit.prix }} € —
             Quantité en stock : {{ produit.quantite }}
             <br>
-            Nombre dans le panier : {{ quantites_panier[produit.id]|default(0) }}
+            Nombre dans le panier : {{ quantites_panier[produit.id]|default(0) }}</p>
 
             {% if formulaires[produit.id] is defined %}
                 {{ form_start(formulaires[produit.id]) }}
@@ -24,6 +24,7 @@
                 <p><em>Produit indisponible (stock épuisé et panier vide)</em></p>
             {% endif %}
         </div>
+        <br>
     {% endfor %}
 
     <li><a href="{{ path('app_menu') }}">Menu</a></li>
