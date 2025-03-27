@@ -10,7 +10,7 @@
         {% elseif is_granted('ROLE_ADMIN') or is_granted('ROLE_CLIENT') %}
             {% if contenus is not empty %}
 
-                <h3>Vous avez {{ quantiteTotale }} article{{ quantiteTotale > 1 ? 's' : '' }}.</h3>
+                <h3>Vous avez {{ quantiteTotale }} article{{ quantiteTotale > 1 ? 's' : '' }} dans votre panier.</h3>
 
                 <table border="1">
                     <thead>
@@ -33,8 +33,9 @@
             {% endif %}
 
             <ul>
-                <li><a href="{{ path('produits_liste') }}">Produits</a></li>
-                {#<li><a href="{{ path('panier') }}">Mon panier</a></li>#}
+                <li><a href="{{ path('produits_liste') }}">Listes des produits</a></li>
+                <li><a href="{{ path('produits_liste') }}">Mon panier</a></li>
+                <li><a href="{{ path('panier_liste') }}">Mon panier</a></li>
                 <li><a href="{{ path('app_edit') }}">Modifier son profil</a></li>
                 <li><a href="{{ path('app_logout') }}">Déconnexion</a></li>
             </ul>
