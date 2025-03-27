@@ -8,21 +8,32 @@
             {# pas de menu #}
             {#<li><a href="{{ path('app_superadmin') }}">Gestion des administrateur</a></li>#}
         {% elseif is_granted('ROLE_ADMIN') or is_granted('ROLE_CLIENT') %}
-            <h3>Mon panier : </h3>
-
             {% if contenus is not empty %}
-                <ul>
+
+                <h3>Vous avez {{ quantiteTotale }} article{{ quantiteTotale > 1 ? 's' : '' }}.</h3>
+
+                <table border="1">
+                    <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th>Quantité</th>
+                    </tr>
+                    </thead>
+                    <tbody>
                     {% for item in contenus %}
-                        <li>{{ item.nom }} (x{{ item.quantite }})</li>
+                        <tr>
+                            <td>{{ item.nom }}</td>
+                            <td>{{ item.quantite }}</td>
+                        </tr>
                     {% endfor %}
-                </ul>
-                <p><strong>Total :</strong> {{ quantiteTotale }} article{{ quantiteTotale > 1 ? 's' : '' }}</p>
+                    </tbody>
+                </table>
             {% else %}
-                <p>Votre panier est vide.</p>
+                <h3>Votre panier est vide.</h3>
             {% endif %}
 
             <ul>
-                <li><a href="{{ path('produit_list') }}">Produits</a></li>
+                <li><a href="{{ path('produits_liste') }}">Produits</a></li>
                 {#<li><a href="{{ path('panier') }}">Mon panier</a></li>#}
                 <li><a href="{{ path('app_edit') }}">Modifier son profil</a></li>
                 <li><a href="{{ path('app_logout') }}">Déconnexion</a></li>

@@ -10,7 +10,7 @@
         <p>Vous êtes connecté en tant que : <strong>Super administrateur</strong></p>
     {% elseif is_granted('ROLE_ADMIN') %}
         <p>Vous êtes connecté en tant que : <strong>Administrateur</strong></p>
-    {% elseif is_granted('ROLE_USER') or is_granted('ROLE_CLIENT')%}
+    {% elseif is_granted('ROLE_CLIENT')%}
         <p>Vous êtes connecté en tant que : <strong>Client</strong></p>
     {% else %}
         <p>Vous n'êtes pas connecté.</p>

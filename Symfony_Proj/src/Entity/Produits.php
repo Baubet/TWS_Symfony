@@ -90,18 +90,18 @@ class Produits
         return $this->pays;
     }
 
-    public function addPay(Pays $pay): static
+    public function addPays(Pays $pays): static
     {
-        if (!$this->pays->contains($pay)) {
-            $this->pays->add($pay);
+        if (!$this->pays->contains($pays)) {
+            $this->pays->add($pays);
         }
 
         return $this;
     }
 
-    public function removePay(Pays $pay): static
+    public function removePays(Pays $pays): static
     {
-        $this->pays->removeElement($pay);
+        $this->pays->removeElement($pays);
 
         return $this;
     }

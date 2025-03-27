@@ -1,0 +1,31 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Produits disponibles{% endblock %}
+
+{% block body %}
+
+    <h1>Liste des produits</h1>
+
+    {% for produit in produits %}
+        <div style="margin-bottom: 1em;">
+            <strong>{{ produit.libelle }}</strong> —
+            {{ produit.prix }} € —
+            Quantité en stock : {{ produit.quantite }}
+            <br>
+            Nombre dans le panier : {{ quantites_panier[produit.id]|default(0) }}
+
+            {% if formulaires[produit.id] is defined %}
+                {{ form_start(formulaires[produit.id]) }}
+                {{ form_widget(formulaires[produit.id].produit_id) }}
+                {{ form_widget(formulaires[produit.id].quantite) }}
+                {{ form_widget(formulaires[produit.id].submit) }}
+                {{ form_end(formulaires[produit.id]) }}
+            {% else %}
+                <p><em>Produit indisponible (stock épuisé et panier vide)</em></p>
+            {% endif %}
+        </div>
+    {% endfor %}
+
+    <li><a href="{{ path('app_menu') }}">Menu</a></li>
+
+{% endblock %}

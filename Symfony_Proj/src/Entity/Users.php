@@ -15,6 +15,7 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 #[ORM\Table(name: 'l3_users')]
 #[ORM\Entity(repositoryClass: UsersRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_LOGIN', fields: ['login'])]
+#[UniqueEntity(fields: ['login'], message: 'Ce login est déjà utilisé.')]
 class Users implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
@@ -37,6 +38,16 @@ class Users implements UserInterface, PasswordAuthenticatedUserInterface
      */
     #[ORM\Column]
     #[Assert\NotBlank(message: "Ce champ ne peut pas être vide")]
+    #[Assert\Length(
+        min: 3,
+        max: 30,
+        minMessage: 'Le mot de passe doit contenir au moins {{ limit }} caractères.',
+        maxMessage: 'Le mot de passe ne peut pas dépasser {{ limit }} caractères.'
+    )]
+    #[Assert\NotEqualTo(
+        propertyPath: 'login',
+        message: 'Le mot de passe ne peut pas être identique au login.'
+    )]
     private ?string $password = null;
 
     #[ORM\Column(length: 100)]

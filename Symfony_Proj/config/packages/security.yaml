@@ -39,8 +39,8 @@ security:
         # - { path: ^/admin, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
         - { path: ^/$, roles: PUBLIC_ACCESS }
-        - { path: ^/security/login$, roles: PUBLIC_ACCESS }
-        - { path: ^/security/register$, roles: PUBLIC_ACCESS }
+        - { path: ^/user/login$, roles: PUBLIC_ACCESS }
+        - { path: ^/user/register$, roles: PUBLIC_ACCESS }
         - { path: ^/admin, roles: ROLE_ADMIN }
         - { path: ^/super-admin, roles: ROLE_SUPER_ADMIN }
         - { path: ^/profile, roles: ROLE_USER }

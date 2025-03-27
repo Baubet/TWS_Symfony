@@ -19,23 +19,19 @@ final class MenuController extends AbstractController
         $roles = $user?->getRoles() ?? [];
 
         if ($user && !in_array('ROLE_SUPER_ADMIN', $roles)) {
-            $paniers = $user->getPaniers();
+            $paniers = $user->getPaniers(); // retourne des objets de type Paniers (produit + quantité)
 
-            if (!$paniers->isEmpty()) {
-                $panier = $paniers->first(); // si plusieurs, ici on prend le premier
+            foreach ($paniers as $ligne) {
+                $produit = $ligne->getProduit(); // un seul produit
+                $nom = $produit?->getLibelle() ?? 'Produit inconnu';
+                $qte = $ligne->getQuantite() ?? 0;
 
-                foreach ($panier->getContenus() as $ligne) {
-                    $produit = $ligne->getProduit();
-                    $nom = $produit?->getLibelle() ?? 'Produit inconnu';
-                    $qte = $ligne->getQuantite() ?? 0;
+                $contenus[] = [
+                    'nom' => $nom,
+                    'quantite' => $qte,
+                ];
 
-                    $contenus[] = [
-                        'nom' => $nom,
-                        'quantite' => $qte,
-                    ];
-
-                    $quantiteTotale += $qte;
-                }
+                $quantiteTotale += $qte;
             }
         }
 

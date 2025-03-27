@@ -61,24 +61,27 @@ class UserController extends AbstractController
         ]);
     }
 
-// TODO : A modifier pour compléter avec les champ connues de l'utilsateur.
     #[Route('/user/edit', name: 'app_edit')]
     public function editUser(Request $request, EntityManagerInterface $em, UserPasswordHasherInterface $hasher): Response
     {
-        $user = new Users();
+        /** @var Users $user */
+        $user = $this->getUser();
+
         $form = $this->createForm(RegistrationType::class, $user);
 
         $form->handleRequest($request);
+
         if ($form->isSubmitted() && $form->isValid()) {
 
-            $user->setPassword($hasher->hashPassword($user, $user->getPassword()));
-            $user->setRoles(['ROLE_CLIENT']);
-            //$user->setIsAdmin(false);
+            $plainPassword = $form->get('password')->getData();
 
-            $em->persist($user);
+            if (!empty($plainPassword)) {
+                $hashedPassword = $hasher->hashPassword($user, $plainPassword);
+                $user->setPassword($hashedPassword);
+            }
+
             $em->flush();
-
-            $this->addFlash('success', 'Compte créé avec succès !');
+            $this->addFlash('success', 'Flash : Profil mis à jour avec succès');
             return $this->redirectToRoute('app_welcome');
         }
 
@@ -86,4 +89,5 @@ class UserController extends AbstractController
             'form' => $form->createView()
         ]);
     }
+
 }

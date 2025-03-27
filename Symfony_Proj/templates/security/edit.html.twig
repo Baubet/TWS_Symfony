@@ -6,10 +6,15 @@
 
     <h2>Modification profil</h2>
 
+    {# Affiche les erreurs générales #}
+    {{ form_errors(form) }}
+
     {{ form_start(form) }}
     {{ form_widget(form) }}
     <button class="btn">Mettre à jour</button>
     {{ form_end(form) }}
+
     <br>
     <a href="{{ path('app_welcome') }}">Accueil</a>
+
 {% endblock %}
