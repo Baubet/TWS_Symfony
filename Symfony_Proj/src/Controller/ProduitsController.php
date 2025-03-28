@@ -17,7 +17,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class ProduitsController extends AbstractController
 {
-    #[Route('/produits/liste', name: 'produits_liste')]
+    #[Route('/produits/liste', name: 'app_produits_liste')]
     public function liste(
         Request $request,
         ProduitsRepository $produitsRepository,
@@ -108,7 +108,7 @@ final class ProduitsController extends AbstractController
 
                         $em->flush();
 
-                        return $this->redirectToRoute('produits_liste');
+                        return $this->redirectToRoute('app_produits_liste');
                     } else {
                         // TODO : Exception pour gestion erreur
                         $this->addFlash("error", "La modification n’a pas été prise en compte. Veuillez choisir une quantité valide.");
@@ -126,57 +126,6 @@ final class ProduitsController extends AbstractController
         ]);
     }
 
-    /*#[Route('/produits/traitement', name: 'produits_liste_traitement', methods: ['POST'])]
-    public function traitement(Request $request, EntityManagerInterface $em): Response
-    {
-        $user = $this->getUser();
-        $form = $this->createForm(ProduitsListType::class);
-        $form->handleRequest($request);
-        if ($form->isSubmitted()) {
-            if ($form->isValid()) {
-
-                $data = $form->getData();
-
-                // on récupère la qte du produit (-m à n)
-                $qteSelect = $data['quantite'];
-                $idProduitSelect = $data['produit_id'];
-                $produitSelect = $produitsRepository->find($idProduitSelect);
-
-                // Traitement mise à jour du panier
-                $panier = $paniersRepository->findOneBy(['produit' => $produitSelect, 'client' => $user]);
-                // Nouvelle quantité dans le panier après modification
-                $nouvelleQuantite = $quantiteDansPanier + $qteSelect;
-
-                // CAS 1 : suppression du produit du panier
-                if ($nouvelleQuantite <= 0) {
-                    if ($panier) {
-                        $em->remove($panier);
-                    }
-                    // On rend les produits au stock
-                    $produitSelect->setQuantite($stock + $quantiteDansPanier);
-                } // CAS 2 : modification vers une quantité > 0
-                else {
-                    if (!$panier) {
-                        $panier = new Paniers();
-                        $panier->setProduit($produitSelect);
-                        $panier->setClient($user);
-                    }
-                    $panier->setQuantite($nouvelleQuantite);
-                    $em->persist($panier);
-
-                    // Mise à jour du stock (retrait ou ajout)
-                    $produitSelect->setQuantite($stock - $qteSelect);
-                }
-
-                $em->flush();
-
-                return $this->redirectToRoute('produits_liste');
-            } else {
-                // TODO : Exception pour gestion erreur
-                $this->addFlash("error", "La modification n’a pas été prise en compte. Veuillez choisir une quantité valide.");
-            }
-        }
-    }*/
 }
 
 

@@ -1,0 +1,56 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Panier{% endblock %}
+
+{% block body %}
+
+    <h1>Contenu de votre panier</h1>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Libellé</th>
+            <th>Prix u.</th>
+            <th>Quantité</th>
+            <th>Prix total</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+
+        <tbody>
+            {% for produit in paniers %}
+                <tr>
+                    <td>{{ produitsName[produit.id] }}</td>
+                    <td>{{ produitsPrice[produit.id] }}</td>
+                    <td>{{ produit.quantite }}</td>
+                    <td>{{ produit.quantite * produitsPrice[produit.id] }}</td>
+                    <td>
+                        <a href="{{ path('produit_panier_delete', { id: produit.id }) }}">
+                            <button>Supprimer</button>
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+
+            {% if paniers %}
+                <tr>
+                    <td></td><td></td><td></td>
+                    <td>
+                        <a href="{{ path('achat_panier') }}">
+                            <button>Commander</button>
+                        </a>
+                    </td>
+                    <td>
+                        <a href="{{ path('produit_panier_deleteAll') }}">
+                            <button>Vider</button>
+                        </a>
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+
+    <br>
+    <li><a href="{{ path('app_menu') }}">Menu</a></li>
+
+{% endblock %}

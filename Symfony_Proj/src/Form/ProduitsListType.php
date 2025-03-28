@@ -17,7 +17,7 @@ class ProduitsListType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('produit_id')
+            ->add('produit_id', HiddenType::class)
             ->add('quantite', ChoiceType::class, [
                 'choices' => $options['quantite_choices'],
                 'placeholder' => false,
