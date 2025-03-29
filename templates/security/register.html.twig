@@ -1,9 +1,10 @@
-{% extends 'base.html.twig' %}
+{% extends 'layout.html.twig' %}
 
 {% block title %}Créer un compte{% endblock %}
 
-{% block body %}
-    <h1>Créer un compte client</h1>
+{% block title_page %}Créer un compte client{% endblock %}
+
+{% block content %}
 
     {# Affiche les erreurs générales #}
     {{ form_errors(form) }}
@@ -13,5 +14,4 @@
     <button type="submit" class="btn btn-primary">Valider</button>
     {{ form_end(form) }}
     <br>
-    <a href="{{ path('app_welcome') }}">Accueil</a>
 {% endblock %}

@@ -2,9 +2,9 @@
 
 {% block title %}Produits disponibles{% endblock %}
 
-{% block body %}
+{% block title_page %}Liste des produits{% endblock %}
 
-    <h1>Liste des produits</h1>
+{% block content %}
 
     {% for produit in produits %}
         <div style="margin-bottom: 1em;">
@@ -27,6 +27,6 @@
         <br>
     {% endfor %}
 
-    <li><a href="{{ path('app_menu') }}">Menu</a></li>
+    <br>
 
 {% endblock %}

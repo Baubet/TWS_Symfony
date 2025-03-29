@@ -12,7 +12,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class PaniersController extends AbstractController
 {
 
-    #[Route('/pannier/liste', name: 'app_panier_liste')]
+    #[Route('/panier/liste', name: 'app_panier_liste')]
     public function panier(
         ProduitsRepository $produitsRepository,
         PaniersRepository $paniersRepository,
@@ -86,9 +86,8 @@ final class PaniersController extends AbstractController
                 $produit->setQuantite($produit->getQuantite() + $Qte); // on ajuste le stock
                 $em->remove($panier); // suppression du produit du panier
                 $em->flush();
-                //$this->addFlash('success', 'Ce produit a été supprimé du panier.');
             }
-            $this->addFlash('success', 'L\'achat a bien été effectué.');
+            $this->addFlash('success', 'Votre panier a bien été supprimé.');
         }
         else{ // normalement inutile
             $this->addFlash('error', 'Votre panier est déjà vide.');
@@ -112,7 +111,7 @@ final class PaniersController extends AbstractController
                 $em->remove($panier); // suppression du produit du panier
                 $em->flush();
             }
-            $this->addFlash('success', 'Votre panier a bien été supprimé.');
+            $this->addFlash('success', 'L\'achat a bien été effectué.');
         }
         else{ // normalement inutile
             $this->addFlash('error', 'Votre panier est vide. Ajoutez des produits pour les acheter.');

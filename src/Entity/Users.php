@@ -14,8 +14,11 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Table(name: 'l3_users')]
 #[ORM\Entity(repositoryClass: UsersRepository::class)]
+// login est unique
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_LOGIN', fields: ['login'])]
 #[UniqueEntity(fields: ['login'], message: 'Ce login est déjà utilisé.')]
+// couple (nom, prenom) unique
+#[UniqueEntity(fields: ['nom', 'prenom'], message: 'Cette personne existe déjà.')]
 class Users implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]

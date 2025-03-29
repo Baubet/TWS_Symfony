@@ -9,7 +9,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class MenuController extends AbstractController
 {
-    #[Route('/menu', name: 'app_menu')]
+    /*#[Route('/menu', name: 'app_menu')]
     public function menu(Security $security): Response
     {
         $contenus = [];
@@ -39,6 +39,6 @@ final class MenuController extends AbstractController
             'contenus' => $contenus,
             'quantiteTotale' => $quantiteTotale,
         ]);
-    }
+    }*/
 
 }

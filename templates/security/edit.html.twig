@@ -2,9 +2,9 @@
 
 {% block title %}Créer un compte{% endblock %}
 
-{% block body %}
+{% block title_page %}Modification profil{% endblock %}
 
-    <h2>Modification profil</h2>
+{% block content %}
 
     {# Affiche les erreurs générales #}
     {{ form_errors(form) }}
@@ -15,6 +15,5 @@
     {{ form_end(form) }}
 
     <br>
-    <a href="{{ path('app_welcome') }}">Accueil</a>
 
 {% endblock %}

@@ -13,8 +13,12 @@
     </head>
     <body>
         {% block body %}{% endblock %}
-        {% for message in app.flashes('success') %}
-            <div class="alert alert-success">{{ message }}</div>
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-{{ label }}" id="flash-{{ label }}" >
+                    {{ message }}
+                </div>
+            {% endfor %}
         {% endfor %}
     </body>
 </html>
