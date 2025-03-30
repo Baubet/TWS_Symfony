@@ -1,0 +1,13 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Ajouter un produit{% endblock %}
+
+{% block title_page %}Ajouter un produit{% endblock %}
+
+{% block content %}
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <br>
+        <button type="submit">Ajouter le produit</button>
+    {{ form_end(form) }}
+{% endblock %}

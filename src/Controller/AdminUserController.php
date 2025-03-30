@@ -12,7 +12,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class AdminUserController extends AbstractController
 {
-    #[Route('/admin', name: 'app_admin')]
+    #[Route('/admin/user', name: 'app_admin_user')]
     public function admin(UsersRepository $usersRepository): Response
     {
         //$user = $this->getUser();
@@ -54,7 +54,7 @@ final class AdminUserController extends AbstractController
                     if($role === "ROLE_SUPER_ADMIN"){
                         // message flash + redirection
                         $this->addFlash("error", "Vous ne pouvez pas supprimer un super-administrateur.");
-                        return $this->redirectToRoute('app_admin');
+                        return $this->redirectToRoute('app_admin_user');
                     }
                 }
 
@@ -88,7 +88,7 @@ final class AdminUserController extends AbstractController
             $this->addFlash("error", "L'utilisateur n'existe pas.");
         }
 
-        return $this->redirectToRoute('app_admin');
+        return $this->redirectToRoute('app_admin_user');
     }
 
 }

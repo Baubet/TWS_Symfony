@@ -30,6 +30,8 @@
                 <td>
                     {% for role in user.roles %}
                         <span>{{ role }}</span>
+                        {# ajoute un tiret si plusieurs rôles #}
+                        {% if not loop.last %}- {% endif %}
                     {% endfor %}
                 </td>
                 <td>{{ user.pays ? user.pays.nom : 'null' }}</td>

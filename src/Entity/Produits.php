@@ -6,6 +6,7 @@ use App\Repository\ProduitsRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Table(name: 'l3_produits')]
 #[ORM\Entity(repositoryClass: ProduitsRepository::class)]
@@ -20,9 +21,11 @@ class Produits
     private ?string $libelle = null;
 
     #[ORM\Column]
+    #[Assert\GreaterThanOrEqual(value: 0, message: 'Le prix d\'un produit doit être positif.')]
     private ?float $prix = null;
 
     #[ORM\Column]
+    #[Assert\GreaterThanOrEqual(value: 0, message: 'La quantité d\'un produit doit être positif.')]
     private ?int $quantite = null;
 
     /**
