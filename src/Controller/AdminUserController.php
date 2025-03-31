@@ -9,10 +9,12 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class AdminUserController extends AbstractController
 {
     #[Route('/admin/user', name: 'app_admin_user')]
+    #[IsGranted('ROLE_ADMIN')]
     public function admin(UsersRepository $usersRepository): Response
     {
         //$user = $this->getUser();

@@ -11,11 +11,13 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class SuperAdminController extends AbstractController
 {
-    #[Route('/super/admin', name: 'app_super_admin')]
-    public function index(Request $request,
+    #[Route('/super/manage', name: 'app_super_admin')]
+    #[IsGranted('ROLE_SUPER_ADMIN')]
+    public function addAdmin(Request $request,
                           EntityManagerInterface $em,
                           UserPasswordHasherInterface $hasher
     ): Response

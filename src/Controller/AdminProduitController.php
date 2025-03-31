@@ -9,10 +9,12 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class AdminProduitController extends AbstractController
 {
     #[Route('/admin/produit', name: 'app_admin_produit')]
+    #[IsGranted('ROLE_ADMIN')]
     public function ajoutProduit(Request $request,
                           EntityManagerInterface $em
     ): Response

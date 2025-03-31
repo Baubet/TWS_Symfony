@@ -1,0 +1,12 @@
+config/:
+bundles.php  packages/  preload.php  routes/  routes.yaml  services.yaml
+
+config/packages:
+cache.yaml     doctrine_migrations.yaml  security.yaml     web_profiler.yaml
+csrf.yaml      framework.yaml            translation.yaml
+debug.yaml     monolog.yaml              twig.yaml
+doctrine.yaml  routing.yaml              validator.yaml
+
+config/routes:
+framework.yaml  security.yaml  web_profiler.yaml
+

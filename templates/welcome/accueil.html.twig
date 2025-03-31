@@ -6,4 +6,19 @@
 
 {% block content %}
 
+        {% if not is_granted('IS_AUTHENTICATED_FULLY') %}
+            <p>Vous n'êtes pas connecté.</p>
+        {% else %}
+            {% if is_granted('ROLE_SUPER_ADMIN') %}
+                <p>Vous êtes connecté en tant que : <strong>Super administrateur</strong></p>
+            {% elseif is_granted('ROLE_ADMIN') %}
+                <p>Vous êtes connecté en tant que : <strong>Administrateur</strong></p>
+            {% elseif is_granted('ROLE_CLIENT') %}
+                <p>Vous êtes connecté en tant que : <strong>Client</strong></p>
+            {% endif %}
+            {% if pays %}
+                <p>Pays : {{ pays }}</p>
+            {% endif %}
+        {% endif %}
+
 {% endblock %}

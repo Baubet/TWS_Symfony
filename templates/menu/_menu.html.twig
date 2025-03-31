@@ -1,0 +1,49 @@
+<nav>
+    {% if is_granted('ROLE_SUPER_ADMIN') %}
+
+        <ul>
+            <li><a href="{{ path('app_super_admin') }}">Gestion des administrateurs</a></li>
+        </ul>
+
+    {% elseif is_granted('ROLE_ADMIN') or is_granted('ROLE_CLIENT') %}
+
+
+        <h3>Vous avez {{ quantiteTotale }} article{{ quantiteTotale > 1 ? 's' : '' }} dans votre panier.</h3>
+
+
+        <ul>
+
+            {% if is_granted('ROLE_ADMIN') %}
+
+                <li><a href="{{ path('app_admin_user') }}">Gérer les utilisateurs</a></li>
+                <li><a href="{{ path('app_admin_produit') }}">Ajouter un produit</a></li>
+                <br>
+                <li><a href="https://fr.wikipedia.org/wiki/Pong">Wikipedia Pong</a></li>
+
+            {% endif %}
+
+            <li><a href="{{ path('app_produits_liste') }}">Listes des produits</a></li>
+            <li><a href="{{ path('app_panier_liste') }}">Mon panier</a></li>
+
+        </ul>
+
+    {% else %} {# si utilisateur non connecté #}
+
+        <ul>
+            <li><a href="{{ path('app_login') }}">Connexion</a></li>
+            <li><a href="{{ path('app_register') }}">Créer un compte</a></li>
+        </ul>
+
+    {% endif %}
+
+    {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+
+        <ul>
+            <li><a href="{{ path('app_welcome') }}">Accueil</a></li>
+            <br>
+            <li><a href="{{ path('app_edit') }}">Modifier son profil</a></li>
+            <li><a href="{{ path('app_logout') }}">Déconnexion</a></li>
+        </ul>
+
+    {% endif %}
+</nav>
