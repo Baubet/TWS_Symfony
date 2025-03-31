@@ -26,7 +26,7 @@
         <nav>
             {% if is_granted('ROLE_SUPER_ADMIN') %}
 
-                <li><a href="{{ path('app_superadmin') }}">Gestion des administrateur</a></li>
+                <li><a href="{{ path('app_super_admin') }}">Gestion des administrateur</a></li><br>
 
             {% elseif is_granted('ROLE_ADMIN') or is_granted('ROLE_CLIENT') %}
 
@@ -55,15 +55,15 @@
 
             {% if is_granted('IS_AUTHENTICATED_FULLY') %}
 
-                <li><a href="{{ path('app_logout') }}">Déconnexion</a></li>
                 <li><a href="{{ path('app_edit') }}">Modifier son profil</a></li>
+                <li><a href="{{ path('app_logout') }}">Déconnexion</a></li>
 
             {% else %} {# si utilisateur non connecté (normalement inutile) #}
                 <ul>
                     <li><a href="{{ path('app_login') }}">Connexion</a></li>
                     <li><a href="{{ path('app_register') }}">Créer un compte</a></li>
                 </ul>
-
+                <br>
             {% endif %}
         </nav>
         {# <img src="{{ asset('Ressources/Images/Test.png') }}" alt="Bandeau pied de page"> #}

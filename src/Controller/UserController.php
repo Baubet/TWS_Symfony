@@ -81,7 +81,7 @@ class UserController extends AbstractController
             }
 
             $em->flush();
-            $this->addFlash('success', 'Flash : Profil mis à jour avec succès');
+            $this->addFlash('success', 'Profil mis à jour avec succès');
             return $this->redirectToRoute('app_welcome');
         }
 
