@@ -15,13 +15,5 @@
 
         {% block body %}{% endblock %}
 
-        {% for label, messages in app.flashes %}
-            {% for message in messages %}
-                <div class="alert alert-{{ label }}" id="flash-{{ label }}" >
-                    {{ message }}
-                </div>
-            {% endfor %}
-        {% endfor %}
-
     </body>
 </html>

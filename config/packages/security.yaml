@@ -32,8 +32,7 @@ security:
             # https://symfony.com/doc/current/security/impersonating_user.html
             # switch_user: true
     role_hierarchy:
-        ROLE_CLIENT: ROLE_USER
-        ROLE_ADMIN: ROLE_USER
+        ROLE_ADMIN: ROLE_CLIENT
     # Easy way to control access for large sections of your site
     # Note: Only the *first* access control that matches will be used
     access_control:
@@ -41,9 +40,9 @@ security:
         - { path: ^/user/login$, roles: PUBLIC_ACCESS }
         - { path: ^/user/register$, roles: PUBLIC_ACCESS }
         - { path: ^/admin, roles: ROLE_ADMIN }
-        - { path: ^/super-admin, roles: ROLE_SUPER_ADMIN }
-        - { path: ^/produits, roles: [ ROLE_CLIENT, ROLE_ADMIN ] }
-        - { path: ^/panier, roles: [ ROLE_CLIENT, ROLE_ADMIN ] }
+        - { path: ^/super, roles: ROLE_SUPER_ADMIN }
+        - { path: ^/produits, roles: ROLE_CLIENT }
+        - { path: ^/panier, roles: ROLE_CLIENT }
         - { path: ^/, roles: IS_AUTHENTICATED_FULLY }
 
 when@test:

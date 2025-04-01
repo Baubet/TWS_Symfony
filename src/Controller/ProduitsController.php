@@ -107,6 +107,7 @@ final class ProduitsController extends AbstractController
                         }
 
                         $em->flush();
+                        $this->addFlash("success", "Modification effectué avec succès");
 
                         return $this->redirectToRoute('app_produits_liste');
                     } else {

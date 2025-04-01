@@ -10,6 +10,14 @@
     </section>
 
     <main>
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-{{ label }}" id="flash-{{ label }}" >
+                    <p>{{ message }}</p>
+                </div><br>
+            {% endfor %}
+        {% endfor %}
+
         {% block content %}{% endblock %}
     </main>
 
