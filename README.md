@@ -17,7 +17,7 @@ PHP 8.2, Symfony 7.2, Doctrine ORM, Twig, SQLite.
 
 ## Prérequis
 
-- PHP 8.2 ou plus avec l'extension pdo_sqlite activée
+- PHP 8.2 ou plus avec l'extension pdo_sqlite activée (le projet ne fonctionne pas avec PHP 8.5 ou plus récent)
 - Composer
 - Symfony CLI (optionnel)
 
@@ -60,5 +60,5 @@ Supprimer `var/data.db` puis relancer `composer install`, ou copier directement 
 
 ## Limites connues
 
-- Projet de TP figé sur Symfony 7.2, qui n'est plus maintenu.
+- Projet de TP figé sur Symfony 7.2, qui n'est plus maintenu. Il est donc déprécié et incompatible avec PHP 8.5 et les versions suivantes.
 - Les suppressions se font par de simples liens, sans jeton CSRF.
