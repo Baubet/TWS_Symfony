@@ -19,7 +19,7 @@ class WelcomeController extends AbstractController
         $user = $security->getUser();
 
         if ($user) {
-            $pays = $user->getPays()->getNom(); // on récupère le nom du pays
+            $pays = $user->getPays()?->getNom() ?? ''; // on récupère le nom du pays
         }
 
         return $this->render('welcome/accueil.html.twig', [
